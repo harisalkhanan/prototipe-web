@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auth</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+background:linear-gradient(to right,#667eea,#f6edff);
+}
+
+.wrapper{
+display:flex;
+width:900px;
+max-width:100%;
+background:white;
+border-radius:20px;
+overflow:hidden;
+}
+
+.image{
+flex:1;
+background:url("https://pentaspentas.com/wp-content/uploads/2025/07/HATSUNE-MIKU-Jul2025-PPedit-1044x606.jpg");
+background-size:cover;
+background-position:center;
+}
+
+.form{
+flex:1;
+padding:40px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+button{
+padding:12px;
+background:#667eea;
+border:none;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+.switch{
+margin-top:15px;
+font-size:14px;
+}
+
+.switch a{
+color:#667eea;
+cursor:pointer;
+}
+
+.register{
+display:none;
+}
+
+
+@media(max-width:768px){
+
+.wrapper{
+flex-direction:column;
+}
+
+.image{
+height:200px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="image"></div>
+
+<div class="form">
+
+<div id="login">
+
+<h2>Login</h2>
+
+<input type="text" placeholder="Email">
+<input type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p class="switch">
+Belum punya akun?
+<a onclick="showRegister()">Register</a>
+</p>
+
+</div>
+
+<div id="register" class="register">
+
+<h2>Register</h2>
+
+<input type="text" placeholder="Nama">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+
+<button>Register</button>
+
+<p class="switch">
+Sudah punya akun?
+<a onclick="showLogin()">Login</a>
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showRegister(){
+document.getElementById("login").style.display="none"
+document.getElementById("register").style.display="block"
+}
+
+function showLogin(){
+document.getElementById("login").style.display="block"
+document.getElementById("register").style.display="none"
+}
+
+function login(){
+    let email = document.querySelector("#login input[type='text']").value
+    let password = document.querySelector("#login input[type='password']").value
+
+    if(email !== "" && password !== ""){
+        alert("Login berhasil!")
+        window.location.href = "beranda.html"
+    }else{
+        alert("Email dan password harus diisi!")
+    }
+}
+
+</script>
+
+</body>
+</html>

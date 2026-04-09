@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - My bini</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { background: #f4f7fe; font-family: Arial, sans-serif; }
+        
+        .bg-custom-mybini {
+            background-color: #667eea !important;
+        }
+
+        .display {
+            width: 100%; height: 50px; background: #eee; border-radius: 8px;
+            text-align: right; padding: 10px; font-size: 24px; margin-bottom: 10px;
+            box-sizing: border-box; overflow: hidden;
+        }
+        .grid-calc {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+        }
+        .btn-calc {
+            padding: 15px; border: none; border-radius: 8px; background: #f0f0f0;
+            cursor: pointer; font-size: 18px; transition: 0.2s;
+        }
+        .btn-calc:hover { background: #e0e0e0; }
+        .btn-op { background: #667eea; color: white; }
+        .btn-op:hover { background: #5a6fd6; }
+        .btn-clear { background: #ff4d4d; color: white; grid-column: span 2; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-custom-mybini">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold" href="#">My bini</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#">Upcoming</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Today</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Completed</a></li>
+            </ul>
+            <form class="d-flex me-3">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-light" type="submit">Search</button>
+            </form>
+            <a href="login.html" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <button class="btn btn-success">Create</button>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-5">
+        
+        <script>
+            for(let i=0; i<4; i++) {
+                document.write(`
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">judul</h5>
+                            <p class="card-text text-secondary" style="font-size: 14px;">
+                                gini dulu ya 
+                            <p class="card-text"><small class="text-muted">📅 4 April 2026</small></p>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-secondary btn-sm">Detail</button>
+                                <button class="btn btn-success btn-sm">Done</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `);
+            }
+        </script>
+
+    </div>
+
+    <hr class="mb-5">
+
+    <div class="row justify-content-center g-4 mb-5">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 p-4">
+                <h3 class="text-center mb-4" style="color: #667eea;">Kalkulator</h3>
+                <div id="screen" class="display">0</div>
+                <div class="grid-calc">
+                    <button class="btn-calc btn-clear" onclick="hapus()">C</button>
+                    <button class="btn-calc btn-op" onclick="tekan('%')">%</button>
+                    <button class="btn-calc btn-op" onclick="tekan('/')">/</button>
+                    
+                    <button class="btn-calc" onclick="tekan('7')">7</button>
+                    <button class="btn-calc" onclick="tekan('8')">8</button>
+                    <button class="btn-calc" onclick="tekan('9')">9</button>
+                    <button class="btn-calc btn-op" onclick="tekan('*')">x</button>
+                    
+                    <button class="btn-calc" onclick="tekan('4')">4</button>
+                    <button class="btn-calc" onclick="tekan('5')">5</button>
+                    <button class="btn-calc" onclick="tekan('6')">6</button>
+                    <button class="btn-calc btn-op" onclick="tekan('-')">-</button>
+                    
+                    <button class="btn-calc" onclick="tekan('1')">1</button>
+                    <button class="btn-calc" onclick="tekan('2')">2</button>
+                    <button class="btn-calc" onclick="tekan('3')">3</button>
+                    <button class="btn-calc btn-op" onclick="tekan('+')">+</button>
+                    
+                    <button class="btn-calc" style="grid-column: span 2;" onclick="tekan('0')">0</button>
+                    <button class="btn-calc" onclick="tekan('.')">.</button>
+                    <button class="btn-calc btn-op" onclick="hitung()">=</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h3 class="text-center mb-4" style="color: #667eea;">Fibonacci</h3>
+                <button class="btn btn-primary w-100 py-2" style="background:#667eea; border:none;" onclick="jalankanFibonacci()">Cetak 10 Deret</button>
+                <div id="outputFibonacci" class="mt-4 text-center fw-bold fs-5 text-secondary"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    let inputSaatIni = "";
+
+    const tekan = (simbol) => {
+        if (inputSaatIni === "0" && simbol !== ".") inputSaatIni = "";
+        inputSaatIni += simbol;
+        updateScreen();
+    };
+
+    const hapus = () => {
+        inputSaatIni = "0";
+        updateScreen();
+    };
+
+    const updateScreen = () => {
+        document.getElementById("screen").innerText = inputSaatIni || "0";
+    };
+
+    const hitung = () => {
+        try {
+            const hasil = eval(inputSaatIni);
+            inputSaatIni = hasil.toString();
+            updateScreen();
+        } catch (e) {
+            document.getElementById("screen").innerText = "Error";
+            inputSaatIni = "";
+        }
+    };
+
+    const jalankanFibonacci = () => {
+        const jumlah = 10;
+        let deret =[0,1];
+        for (let i = 2; i < jumlah; i++) {
+            deret[i] = deret[i - 1] + deret[i - 2];
+        }
+        document.getElementById("outputFibonacci").innerText = deret.join(", ");
+    };
+</script>
+
+</body>
+</html>
